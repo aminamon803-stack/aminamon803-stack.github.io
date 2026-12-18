@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أمين | خدمات رقمية وحرفية - أدرار</title>
+<meta name="description" content="أمين: تصميم مواقع، نظام حجز واتساب وكود QR، أعمال بلاكو بلاتر وطلاء، وحساب كميات مواد البناء في أدرار، إن زغمير وزاوية كنتة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--navy:#0a1730;--navy2:#112347;--gold:#c9a24b;--gold2:#e6c77c;--paper:#f7f5ef;--ink:#14203a;--muted:#5d6881;--line:#e4e1d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{font-family:'Tajawal',sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:17px}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,92%);margin-inline:auto}
+section{padding:80px 0}
+h1,h2,h3{line-height:1.35;font-weight:900}
+.title{font-size:clamp(1.65rem,4vw,2.4rem);color:var(--navy);margin-bottom:8px}
+.title::after{content:"";display:block;width:60px;height:3px;background:var(--gold);margin-top:10px}
+.sub{color:var(--muted);max-width:560px;margin-bottom:38px}
+.dark{background:var(--navy);color:#fff}
+.dark .title{color:#fff}.dark .sub{color:#b9c4dd}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 26px;border-radius:8px;font-weight:700;font-family:inherit;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:var(--gold2)}
+.btn-line{border-color:rgba(255,255,255,.45);color:#fff}.btn-line:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-wa{background:#25d366;color:#fff}
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,23,48,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,75,.3)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.logo{font-family:'Aref Ruqaa',serif;font-size:1.85rem;color:var(--gold2);line-height:1}
+.logo small{font-family:'Tajawal';font-size:.74rem;color:#b9c4dd;font-weight:500;margin-inline-start:10px}
+.menu{display:flex;gap:24px;list-style:none;color:#e8edf8;font-weight:500}
+.menu a:hover{color:var(--gold2)}
+.burger{display:none;background:none;border:0;color:var(--gold2);font-size:1.5rem;cursor:pointer}
+.nav .btn{padding:8px 18px}
+.hero{position:relative;color:#fff;overflow:hidden;padding:82px 0 92px;background:linear-gradient(165deg,var(--navy),var(--navy2))}
+#bgSlides{position:absolute;inset:0;z-index:0;pointer-events:none}
+#bgSlides .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.07);transition:opacity 1.6s ease-in-out,transform 7s ease-out}
+#bgSlides .sl.on{opacity:.75;transform:scale(1)}
+#bgSlides::after{content:"";position:absolute;inset:0;background:linear-gradient(165deg,rgba(10,23,48,.48),rgba(17,35,71,.62))}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+.where{display:inline-flex;gap:8px;align-items:center;color:var(--gold2);border:1px solid rgba(201,162,75,.5);padding:5px 15px;border-radius:50px;font-size:.9rem;margin-bottom:18px;background:rgba(10,23,48,.45)}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);margin-bottom:14px}
+.hero h1 em{font-family:'Aref Ruqaa',serif;font-style:normal;color:var(--gold2);display:block;font-size:1.12em}
+.hero p{color:#d8e1f5;max-width:520px;margin-bottom:26px;font-size:1.08rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.phone{width:min(285px,100%);margin-inline:auto;background:#050c1c;border:2px solid var(--gold);border-radius:32px;padding:11px;box-shadow:0 28px 56px rgba(0,0,0,.45);transform:rotate(-2.5deg)}
+.screen{background:#e9e4d8;border-radius:22px;overflow:hidden}
+.chat-top{background:#0b6b5e;color:#fff;padding:11px 14px;display:flex;align-items:center;gap:9px;font-size:.88rem;font-weight:700}
+.chat{padding:13px 10px 16px;display:grid;gap:8px;font-size:.83rem;line-height:1.55;color:#14203a}
+.msg{max-width:85%;padding:7px 11px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.in{background:#fff;justify-self:start}.out{background:#d8f5c4;justify-self:end}
+.qr{justify-self:center;width:88px;height:88px;background:#fff;border-radius:8px;padding:7px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.qr i{background:var(--navy);border-radius:1px}.qr i.o{background:transparent}
+.grid{display:grid;gap:22px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 22px;transition:.25s}
+.card:hover{border-color:var(--gold);box-shadow:0 14px 30px rgba(10,23,48,.1);transform:translateY(-3px)}
+.card .ic{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:1.35rem;margin-bottom:14px}
+.card h3{font-size:1.18rem;color:var(--navy);margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+.card ul{list-style:none;font-size:.92rem;display:grid;gap:3px}
+.card li::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;color:var(--gold);margin-inline-end:8px;font-size:.75rem}
+.demo{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,75,.32);border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.demo span{color:var(--gold2);font-size:.85rem;font-weight:700}
+.demo h3{font-size:1.25rem;color:#fff}
+.demo p{color:#c9d3ea;font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:s}
+.step{padding:6px 32px 6px 0;border-right:2px solid var(--gold);margin:0 18px 10px 0;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;margin:0 -51px 10px 0}
+.step h3{color:var(--navy);font-size:1.1rem}.step p{color:var(--muted);font-size:.95rem}
+.areas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+.area{background:#fff;border:1px solid var(--line);padding:11px 22px;border-radius:50px;font-weight:700;color:var(--navy)}
+.area i{color:var(--gold);margin-inline-end:8px}
+.mapbox{display:grid;grid-template-columns:.85fr 1.15fr;border-radius:16px;overflow:hidden;box-shadow:0 18px 44px rgba(10,23,48,.16);background:var(--navy);color:#fff}
+.mapinfo{padding:34px 28px;display:flex;flex-direction:column;gap:13px}
+.mapinfo h3{font-size:1.45rem;color:var(--gold2)}.mapinfo p{color:#c9d3ea}.mapinfo .btn{justify-content:center}
+.mapbox iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.lines{display:grid;gap:13px}
+.line{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;transition:.2s}
+.line:hover{border-color:var(--gold)}
+.line i{width:44px;height:44px;border-radius:11px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:1.15rem;flex:none}
+.line small{display:block;color:var(--muted);line-height:1.3}.line b{direction:ltr;display:inline-block}
+form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:13px}
+form h3{color:var(--navy)}
+label{font-weight:700;font-size:.92rem;color:var(--navy);display:block}
+input,select,textarea{width:100%;margin-top:4px;padding:10px 13px;border:1.5px solid #d5d2c6;border-radius:8px;font-family:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:80px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy)}
+.err{color:#b91c1c;font-size:.84rem;min-height:1.1em}
+footer{background:#060f22;color:#b9c4dd;padding:40px 0 0;text-align:center}
+footer .logo{display:block;margin-bottom:6px}
+.social{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.social a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,162,75,.5);display:grid;place-items:center;color:var(--gold2)}
+.social a:hover{background:var(--gold);color:var(--navy)}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:20px;padding:15px 0;font-size:.88rem}
+.fab{position:fixed;bottom:20px;left:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.9rem;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#bgSlides .sl{transition:opacity .01s;transform:none}html{scroll-behavior:auto}}
+@media(max-width:900px){
+  section{padding:58px 0}
+  .hero .wrap,.mapbox,.contact{grid-template-columns:1fr}
+  .phone{transform:none}.burger{display:block}.nav .btn{display:none}
+  .menu{position:absolute;top:68px;right:0;left:0;background:var(--navy);flex-direction:column;gap:0;padding:6px 5%;display:none;border-bottom:1px solid rgba(201,162,75,.3)}
+  .menu.open{display:flex}.menu a{display:block;padding:11px 0}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a href="#home" class="logo">أمين<small>خدمات رقمية وحرفية</small></a>
+    <button class="burger" id="burger" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+    <ul class="menu" id="menu">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#services">خدماتي</a></li>
+      <li><a href="#works">نماذج حية</a></li>
+      <li><a href="#location">موقعي</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+    <a class="btn btn-gold" href="https://wa.me/213553736604" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> اطلب خدمتك</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div id="bgSlides"></div>
+  <div class="wrap">
+    <div>
+      <div class="where"><i class="fa-solid fa-location-dot"></i> أدرار · إن زغمير · زاوية كنتة</div>
+      <h1>خدمات رقمية وحرفية <em>بجودة تليق بمشروعك</em></h1>
+      <p>من موقع إلكتروني لعيادتك أو محلك، إلى نظام حجز واتساب، إلى أعمال الجبس والطلاء وحساب مواد البناء. كل ذلك عند شخص واحد تتواصل معه مباشرة.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="https://wa.me/213553736604" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> راسلني على واتساب</a>
+        <a class="btn btn-line" href="#works"><i class="fa-solid fa-globe"></i> شاهد نماذجي</a>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="chat-top"><i class="fa-brands fa-whatsapp"></i> حجز موعد</div>
+        <div class="chat">
+          <div class="msg in">مرحباً، أريد حجز موعد غداً صباحاً.</div>
+          <div class="msg out">أهلاً بك! تم تسجيل طلبك. هذا رمز الحجز الخاص بك:</div>
+          <div class="qr" id="qr"></div>
+          <div class="msg out">نراك غداً الساعة 9:00 صباحاً.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="title">خدماتي</h2>
+    <p class="sub">أربع خدمات أنفذها بنفسي، من الفكرة إلى التسليم.</p>
+    <div class="grid g4">
+      <article class="card">
+        <div class="ic"><i class="fa-solid fa-laptop-code"></i></div>
+        <h3>تصميم المواقع</h3>
+        <p>موقع سريع وأنيق يعمل على الهاتف والحاسوب.</p>
+        <ul><li>للعيادات والمحلات والشركات</li><li>واجهة عربية بالكامل</li><li>زر واتساب وخريطة موقعك</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><i class="fa-solid fa-qrcode"></i></div>
+        <h3>حجز واتساب وكود QR</h3>
+        <p>زبونك يمسح الرمز فتصلك رسالة الحجز جاهزة.</p>
+        <ul><li>نظام حجز عبر واتساب</li><li>كود QR جاهز للطباعة</li><li>لوحات للاستقبال والواجهات</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><i class="fa-solid fa-paint-roller"></i></div>
+        <h3>بلاكو بلاتر وطلاء وتشطيب</h3>
+        <p>أسقف وديكورات جبس وتشطيب نظيف.</p>
+        <ul><li>أسقف معلقة وإضاءة مخفية</li><li>طلاء داخلي وخارجي</li><li>تشطيب كامل للمنازل والمحلات</li></ul>
+      </article>
+      <article class="card">
+        <div class="ic"><i class="fa-solid fa-ruler-combined"></i></div>
+        <h3>حساب الكميات</h3>
+        <p>أرسل المخطط وأحسب لك المواد المطلوبة قبل أن تشتري.</p>
+        <ul><li>كميات من المخططات</li><li>قائمة مواد البناء</li><li>تقدير يساعدك على ضبط الميزانية</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="works">
+  <div class="wrap">
+    <h2 class="title">نماذج حية</h2>
+    <p class="sub">مواقع منشورة يمكنك فتحها وتجربتها الآن.</p>
+    <div class="grid g2">
+      <article class="demo">
+        <div><span><i class="fa-solid fa-hospital"></i> موقع عيادة</span><h3>عيادة الشفاء - أدرار</h3><p>موقع عيادة مع عرض الخدمات وحجز المواعيد عبر واتساب.</p></div>
+        <a class="btn btn-gold" href="https://shifa-clinic-adrar.netlify.app" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> افتح الموقع</a>
+      </article>
+      <article class="demo">
+        <div><span><i class="fa-solid fa-plane-departure"></i> موقع وكالة سفر</span><h3>ياتوات للسفر</h3><p>موقع وكالة سفر يعرض الرحلات والعروض ويستقبل الطلبات مباشرة.</p></div>
+        <a class="btn btn-gold" href="https://ya-touat-travel.netlify.app" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> افتح الموقع</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="title">كيف نعمل معاً</h2>
+    <p class="sub">أربع خطوات واضحة، بدون تعقيد.</p>
+    <div class="steps">
+      <div class="step"><h3>تواصل معي</h3><p>أخبرني بما تحتاجه عبر واتساب أو الاستمارة.</p></div>
+      <div class="step"><h3>نتفق على التفاصيل</h3><p>أحدد لك المطلوب والمدة والسعر قبل البدء.</p></div>
+      <div class="step"><h3>أنفذ العمل</h3><p>أعمل على مشروعك وأرسل لك صوراً أو معاينة للمتابعة.</p></div>
+      <div class="step"><h3>التسليم</h3><p>تستلم العمل جاهزاً وتراجعه معي قبل إنهائه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="location">
+  <div class="wrap">
+    <h2 class="title">موقعي</h2>
+    <p class="sub">أعمل في ولاية أدرار وما جاورها، وأتنقل إلى موقع عملك.</p>
+    <div class="areas">
+      <span class="area"><i class="fa-solid fa-location-dot"></i>أدرار</span>
+      <span class="area"><i class="fa-solid fa-location-dot"></i>إن زغمير</span>
+      <span class="area"><i class="fa-solid fa-location-dot"></i>زاوية كنتة</span>
+    </div>
+    <div class="mapbox">
+      <div class="mapinfo">
+        <h3>بوانجي، أدرار</h3>
+        <p>يمكنك زيارتي أو إرسال موقعك لأحدد موعد المعاينة.</p>
+        <a class="btn btn-gold" href="https://maps.app.goo.gl/xq3n1g8bfs7PJe818" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> افتح في خرائط جوجل</a>
+        <a class="btn btn-line" href="https://www.facebook.com/tech.decor.dz/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i> صفحتي على فيسبوك</a>
+      </div>
+      <iframe title="موقعي في بوانجي أدرار" src="https://maps.google.com/maps?q=27.1211929,-0.1250332&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="title">تواصل معي</h2>
+    <p class="sub">اكتب طلبك وسيصلني مباشرة على واتساب.</p>
+    <div class="contact">
+      <div class="lines">
+        <a class="line" href="tel:+213553736604"><i class="fa-solid fa-phone"></i><span><small>اتصال مباشر</small><b>0553 73 66 04</b></span></a>
+        <a class="line" href="https://wa.me/213553736604" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span><small>واتساب</small><b>0553 73 66 04</b></span></a>
+        <a class="line" href="https://www.facebook.com/tech.decor.dz/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i><span><small>فيسبوك</small>tech.decor.dz</span></a>
+        <a class="line" href="https://maps.app.goo.gl/xq3n1g8bfs7PJe818" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i><span><small>العنوان</small>بوانجي، أدرار</span></a>
+      </div>
+      <form id="form" novalidate>
+        <h3>أرسل طلبك</h3>
+        <div><label for="fn">الاسم</label><input id="fn" type="text" autocomplete="name"><div class="err" id="e1"></div></div>
+        <div><label for="fp">رقم هاتفك</label><input id="fp" type="tel" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX" autocomplete="tel"><div class="err" id="e2"></div></div>
+        <div><label for="fs">الخدمة المطلوبة</label>
+          <select id="fs"><option>تصميم موقع</option><option>حجز واتساب وكود QR</option><option>بلاكو بلاتر وطلاء وتشطيب</option><option>حساب كميات مواد البناء</option></select></div>
+        <div><label for="fa">المنطقة</label>
+          <select id="fa"><option>أدرار</option><option>إن زغمير</option><option>زاوية كنتة</option><option>منطقة أخرى</option></select></div>
+        <div><label for="fm">تفاصيل الطلب</label><textarea id="fm"></textarea><div class="err" id="e3"></div></div>
+        <button class="btn btn-wa" type="submit"><i class="fa-brands fa-whatsapp"></i> أرسل عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">أمين</span>
+    <div>خدمات رقمية وحرفية · أدرار، إن زغمير، زاوية كنتة</div>
+    <div class="social">
+      <a href="https://www.facebook.com/tech.decor.dz/" target="_blank" rel="noopener" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://wa.me/213553736604" target="_blank" rel="noopener" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="tel:+213553736604" aria-label="اتصال"><i class="fa-solid fa-phone"></i></a>
+    </div>
+    <div class="copy">© <span id="yr">2026</span> أمين. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/213553736604" target="_blank" rel="noopener" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+(function(){
+  var imgs=['1.png','2.png','3.png','4.png'],box=document.getElementById('bgSlides'),n=0,sl=[];
+  imgs.forEach(function(s){var d=document.createElement('div');d.className='sl';d.style.backgroundImage="url('"+s+"')";box.appendChild(d);sl.push(d)});
+  sl[0].classList.add('on');
+  setInterval(function(){sl[n].classList.remove('on');n=(n+1)%sl.length;sl[n].classList.add('on')},5000);
+
+  var q=document.getElementById('qr'),p='1110111100010110101100011010110110101011101110111011101',h='';
+  for(var i=0;i<49;i++){h+='<i'+(p.charAt(i)==='1'?'':' class="o"')+'></i>'}
+  q.innerHTML=h;
+
+  var b=document.getElementById('burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){m.classList.toggle('open')});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A')m.classList.remove('open')});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nm=fn.value.trim(),ph=fp.value.replace(/[\s.-]/g,''),ms=fm.value.trim(),ok=true;
+    e1.textContent=nm.length<2?'اكتب اسمك.':'';
+    e2.textContent=/^(0|\+213)[567]\d{8}$/.test(ph)?'':'اكتب رقم هاتف جزائري صحيح، مثل 0553736604.';
+    e3.textContent=ms.length<5?'اكتب تفاصيل طلبك بجملة قصيرة على الأقل.':'';
+    if(e1.textContent||e2.textContent||e3.textContent)ok=false;
+    if(!ok)return;
+    var t='السلام عليكم، أنا '+nm+'\nالهاتف: '+ph+'\nالخدمة: '+fs.value+'\nالمنطقة: '+fa.value+'\nالتفاصيل: '+ms;
+    window.open('https://wa.me/213553736604?text='+encodeURIComponent(t),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
